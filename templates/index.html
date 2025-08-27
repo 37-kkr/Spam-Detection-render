@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email/SMS Spam Classifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+        textarea {
+            width: 80%;
+            height: 150px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Email/SMS Spam Classifier</h1>
+    <form method="POST">
+        <textarea name="message" placeholder="Enter your message here..."></textarea><br>
+        <button type="submit">Classify</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result">
+            {% if prediction == 1 %}
+                🚨 This is SPAM
+            {% else %}
+                ✅ This is NOT spam
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
